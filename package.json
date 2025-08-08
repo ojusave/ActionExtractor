@@ -13,6 +13,7 @@
     "postprepare": "node scripts/gen-secrets.cjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
     "@zoom/appssdk": "^0.16.22",
     "axios": "^1.7.9",
     "compression": "^1.7.4",
@@ -47,7 +48,7 @@
     "lint-staged": "^12.3.4",
     "nodemon": "^3.0.1",
     "prettier": "^2.5.1",
-    "rollup": "^2.70.1",
+    "rollup": "^2.79.2",
     "rollup-plugin-copy": "^3.4.0",
     "rollup-plugin-delete": "^2.0.0",
     "rollup-plugin-terser": "^7.0.2"

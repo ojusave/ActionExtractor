@@ -1,6 +1,15 @@
-# Zoom Apps JavaScript Sample
+# AI Meeting Assistant - Zoom App
 
-This Zoom App Sample uses Node.js + Express to build a simple Hello World Zoom App with Real-Time Media Streaming (RTMS) capabilities.
+This AI-powered Zoom App uses Node.js + Express with Real-Time Media Streaming (RTMS) to provide intelligent meeting assistance. It automatically transcribes meetings in real-time and uses Claude AI to extract action items and provide contextual responses.
+
+## Features
+
+- **Real-time Transcription**: Automatically transcribes meeting audio using advanced speech recognition
+- **AI Action Item Detection**: Uses Claude AI (Anthropic) to identify and extract action items from conversations
+- **Intelligent Context Awareness**: Maintains context memory for better understanding of ongoing discussions
+- **WebSocket Integration**: Real-time communication between meeting participants and AI assistant
+- **Agent Actions**: Automated responses and suggestions based on meeting content
+- **RTMS Integration**: Direct access to Zoom's audio stream for high-quality transcription
 
 ## Prerequisites
 
@@ -118,6 +127,9 @@ APP_NAME=[your_app_name]
 
 # RTMS Secret Token
 ZOOM_SECRET_TOKEN=[your_rtms_secret_token]
+
+# Anthropic API Key for Claude AI
+ANTHROPIC_API_KEY=[your_anthropic_api_key]
 ```
 
 #### Zoom for Government
@@ -205,6 +217,59 @@ To test RTMS:
 To stop RTMS:
 1. Click the "Stop RTMS" button in the app, or
 2. End the meeting
+
+### AI Features Implementation
+
+The app implements advanced AI capabilities with the following features:
+
+1. **Real-time Transcription Service**:
+   - WebSocket server for live audio processing
+   - Automatic speech-to-text conversion
+   - Real-time transcript streaming to connected clients
+
+2. **Claude AI Integration**:
+   - Action item extraction from meeting transcripts
+   - Context-aware responses and suggestions
+   - Confidence scoring for identified actions
+
+3. **Agent Actions System**:
+   - Automated task detection and classification
+   - Context memory for ongoing conversations
+   - Smart response generation based on meeting content
+
+4. **WebSocket Communication**:
+   - Real-time bidirectional communication
+   - Live transcript updates
+   - Action item notifications
+
+### Usage
+
+To use the AI Meeting Assistant:
+
+1. Start a Zoom meeting
+2. Install and open your Zoom App
+3. The app will automatically:
+   - Begin transcribing the meeting audio
+   - Analyze conversations for action items
+   - Display identified tasks and suggestions in real-time
+   - Provide AI-powered meeting insights
+
+### Testing the AI Features
+
+1. **Transcription Testing**:
+   - Join a meeting and speak
+   - Watch real-time transcriptions appear in the app
+   - Verify accuracy and responsiveness
+
+2. **Action Item Detection**:
+   - Use phrases like "We need to create a JIRA ticket" or "Let's schedule a follow-up"
+   - Observe the AI's action item identification
+   - Review confidence scores and suggested actions
+
+3. **Agent Responses**:
+   - Engage in contextual conversations
+   - Test the AI's ability to maintain context
+   - Verify appropriate responses and suggestions
 
 ### Keeping secrets secret
 

@@ -12,6 +12,7 @@ import { start } from './server/server.js';
 import indexRoutes from './server/routes/index.js';
 import authRoutes from './server/routes/auth.js';
 import rtmsHandler from './rtms.js';
+import transcriptionService from './transcriptionService.js';
 
 import { appName, port, redirectUri } from './config.js';
 
@@ -71,7 +72,7 @@ const headers = {
             styleSrc: ["'self'"],
             scriptSrc: ["'self'", 'https://appssdk.zoom.us/sdk.min.js'],
             imgSrc: ["'self'", `https://${redirectHost}`],
-            'connect-src': 'self',
+            'connect-src': ["'self'", `wss://${redirectHost}`],
             'base-uri': 'self',
             'form-action': 'self',
         },
@@ -113,10 +114,16 @@ app.use((err, req, res, next) => {
 // redirect users to the home page if they get a 404 route
 app.get('*', (req, res) => res.redirect('/'));
 
-// start serving
-start(app, port).catch(async (e) => {
-    console.error(e);
-    process.exit(1);
-});
+// Start serving and initialize WebSocket server
+start(app, port)
+    .then((httpServer) => {
+        // Pass the HTTP server instance to the WebSocket initializer
+        transcriptionService.initializeTranscriptionWebSocket(httpServer);
+        console.log(`HTTP and WebSocket server running on port ${port}`);
+    })
+    .catch(async (e) => {
+        console.error(e);
+        process.exit(1);
+    });
 
 export default app;

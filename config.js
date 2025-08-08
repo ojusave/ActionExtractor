@@ -46,7 +46,7 @@ export const appName = config.APP_NAME || 'zoom-app';
 export const redirectUri = zoomApp.redirectUrl;
 
 // HTTP
-export const port = config.PORT || '3000';
+export const port = config.PORT || '8080';
 
 // require secrets are explicitly imported
 export default {

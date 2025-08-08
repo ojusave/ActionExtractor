@@ -2,6 +2,8 @@ import express from 'express';
 import crypto from 'crypto';
 import WebSocket from 'ws';
 import dotenv from 'dotenv';
+// Import the broadcast function
+import transcriptionService from './transcriptionService.js';
 
 dotenv.config();
 
@@ -12,10 +14,6 @@ const ZOOM_SECRET_TOKEN = process.env.ZOOM_SECRET_TOKEN;
 const CLIENT_ID = process.env.ZM_CLIENT_ID;
 const CLIENT_SECRET = process.env.ZM_CLIENT_SECRET;
 
-// Debug log the environment variables
-console.log('Environment Variables:');
-console.log('CLIENT_ID:', CLIENT_ID);
-console.log('CLIENT_SECRET:', CLIENT_SECRET);
 
 // Keep track of active connections
 const activeConnections = new Map();
@@ -203,6 +201,16 @@ function connectToMediaWebSocket(
                 );
                 console.log('Responded to Media KEEP_ALIVE_REQ');
             }
+
+            // Check for transcript message (type 17) and broadcast it
+            if (msg.msg_type === 17 && msg.content?.data) {
+                const transcriptText = `${msg.content.user_name}: ${msg.content.data}`;
+                // Broadcast the raw transcript
+                transcriptionService.broadcastTranscript(transcriptText);
+                // Analyze for action items
+                transcriptionService.analyzeTranscriptForActions(transcriptText);
+            }
+
         } catch (err) {
             // If JSON parsing fails, it's binary audio data
             console.log('Raw audio data (base64):', data.toString('base64'));

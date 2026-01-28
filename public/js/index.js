@@ -25,24 +25,24 @@ import agentActions from './agent-actions.js';
           ws.onmessage = (event) => {
             console.log('Transcript message received:', event.data);
             
-            // Process the message for both transcript display and action items
+            // Let agentActions process it for both display and action items
+            agentActions.processTranscriptMessage(event.data);
+
+            // Also display it in the transcript display if it's not a special action message
             try {
                 const data = JSON.parse(event.data);
                 if (data.type === 'actionConfirmation') {
-                    agentActions.processTranscriptMessage(event.data);
-                } else {
-                    // Regular transcript message
-                    const p = document.createElement('p');
-                    p.textContent = event.data;
-                    transcriptDisplay.appendChild(p);
+                    // This is already handled by agentActions.displayAction in its own display
+                    return;
                 }
             } catch (e) {
-                // Not a JSON message, treat as regular transcript
-                const p = document.createElement('p');
-                p.textContent = event.data;
-                transcriptDisplay.appendChild(p);
+                // Not JSON, display as regular transcript
             }
             
+            const p = document.createElement('p');
+            p.textContent = event.data;
+            transcriptDisplay.appendChild(p);
+
             // Auto-scroll transcript display
             transcriptDisplay.scrollTop = transcriptDisplay.scrollHeight;
           };

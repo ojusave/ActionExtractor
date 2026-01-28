@@ -38,7 +38,7 @@ router.post('/', (req, res) => {
     if (event === 'meeting.rtms_started') {
         console.log('RTMS Started event received');
         const { meeting_uuid, rtms_stream_id, server_urls } = payload;
-        connectToSignalingWebSocket(meeting_uuid, rtms_stream_id, server_urls);
+        connectToSignalingWebSocket(meeting_uuid, rtms_stream_id, server_urls?.all);
     }
 
     if (event === 'meeting.rtms_stopped') {
@@ -214,6 +214,7 @@ function connectToMediaWebSocket(
         } catch (err) {
             // If JSON parsing fails, it's binary audio data
             console.log('Raw audio data (base64):', data.toString('base64'));
+            transcriptionService.processAudioChunk(data);
         }
     });
 

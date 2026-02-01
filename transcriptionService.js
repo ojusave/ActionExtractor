@@ -44,7 +44,7 @@ async function analyzeTranscriptForActions(transcriptText) {
             {
               "hasAction": false
             }
-            Transcript: "${transcriptText}"`
+            Transcript: ${JSON.stringify(transcriptText)}`
         }
       ]
     });
@@ -53,11 +53,14 @@ async function analyzeTranscriptForActions(transcriptText) {
     const responseText = message.content[0].text;
     console.log('Claude response:', responseText);
     
-    // Clean up the response text by removing markdown code block syntax
-    const cleanResponse = responseText.replace(/```json\n?|\n?```/g, '').trim();
-    console.log('Cleaned response:', cleanResponse);
+    // Parse Claude's response (extract JSON object)
+    const jsonMatch = responseText.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      throw new Error('No JSON object found in Claude response');
+    }
+    const cleanResponse = jsonMatch[0];
+    console.log('Extracted JSON:', cleanResponse);
     
-    // Parse Claude's response (it should be valid JSON)
     const analysis = JSON.parse(cleanResponse);
     
     if (analysis.hasAction) {
